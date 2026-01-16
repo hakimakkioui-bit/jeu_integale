@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraction Master - Jeu de Mathématiques</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .game-container {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 800px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+        text-align: center;
+        color: #667eea;
+        margin-bottom: 10px;
+        font-size: 2.5em;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .stat-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        text-align: center;
+        min-width: 120px;
+    }
+
+    .stat-label {
+        font-size: 0.9em;
+        opacity: 0.9;
+    }
+
+    .stat-value {
+        font-size: 1.8em;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .question-area {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .operation-type {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        margin-bottom: 15px;
+    }
+
+    .question {
+        font-size: 2.5em;
+        color: #333;
+        margin: 20px 0;
+        font-weight: bold;
+    }
+
+    .fraction {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: center;
+        margin: 0 10px;
+    }
+
+    .numerator, .denominator {
+        display: block;
+        padding: 5px 15px;
+    }
+
+    .fraction-line {
+        border-top: 3px solid #333;
+        margin: 2px 0;
+    }
+
+    .answer-section {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .answer-label {
+        font-size: 1.2em;
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+    .fraction-input {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .fraction-input input {
+        width: 80px;
+        padding: 12px;
+        font-size: 1.5em;
+        text-align: center;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+
+    .fraction-input input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .input-divider {
+        width: 80px;
+        height: 3px;
+        background: #333;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: 15px 40px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: bold;
+    }
+
+    .btn-check {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-check:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-skip {
+        background: #e0e0e0;
+        color: #666;
+    }
+
+    .btn-skip:hover {
+        background: #d0d0d0;
+    }
+
+    .feedback {
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        font-size: 1.2em;
+        font-weight: bold;
+        display: none;
+    }
+
+    .feedback.correct {
+        background: #d4edda;
+        color: #155724;
+        border: 2px solid #c3e6cb;
+    }
+
+    .feedback.incorrect {
+        background: #f8d7da;
+        color: #721c24;
+        border: 2px solid #f5c6cb;
+    }
+
+    .solution {
+        margin-top: 10px;
+        font-size: 0.9em;
+        opacity: 0.8;
+    }
+
+    .level-indicator {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .level-badge {
+        display: inline-block;
+        background: #ffd700;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+
+    .progress-bar {
+        background: #e0e0e0;
+        height: 10px;
+        border-radius: 5px;
+        margin-top: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        height: 100%;
+        width: 0%;
+        transition: width 0.5s;
+    }
+
+    @keyframes celebrate {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .celebrating {
+        animation: celebrate 0.5s ease-in-out;
+    }
+
+    @media (max-width: 600px) {
+        .game-container {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        .question {
+            font-size: 1.8em;
+        }
+
+        .stat-box {
+            min-width: 100px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎯 Fraction Master</h1>
+        <p class="subtitle">Maîtrise les opérations avec les fractions !</p>
+
+```
+    <div class="level-indicator">
+        <div class="level-badge">Niveau <span id="level">1</span></div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="stat-label">Score</div>
+            <div class="stat-value" id="score">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Série</div>
+            <div class="stat-value" id="streak">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Bonnes réponses</div>
+            <div class="stat-value" id="correct">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Total</div>
+            <div class="stat-value" id="total">0</div>
+        </div>
+    </div>
+
+    <div class="question-area">
+        <div class="operation-type" id="operation-type">Addition</div>
+        <div class="question" id="question"></div>
+    </div>
+
+    <div class="answer-section">
+        <div class="answer-label">Ta réponse (sous forme simplifiée) :</div>
+        <div class="fraction-input">
+            <input type="number" id="num-input" placeholder="?" autocomplete="off">
+            <div class="input-divider"></div>
+            <input type="number" id="den-input" placeholder="?" autocomplete="off">
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="btn-check" onclick="checkAnswer()">✓ Vérifier</button>
+        <button class="btn-skip" onclick="skipQuestion()">→ Passer</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+</div>
+
+<script>
+    let score = 0;
+    let streak = 0;
+    let correct = 0;
+    let total = 0;
+    let level = 1;
+    let currentQuestion = {};
+
+    const operations = ['+', '-', '×', '÷'];
+    const operationNames = {
+        '+': 'Addition',
+        '-': 'Soustraction',
+        '×': 'Multiplication',
+        '÷': 'Division'
+    };
+
+    function gcd(a, b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b !== 0) {
+            let t = b;
+            b = a % b;
+            a = t;
+        }
+        return a;
+    }
+
+    function simplifyFraction(num, den) {
+        if (den === 0) return { num: 0, den: 1 };
+        
+        const sign = (num * den < 0) ? -1 : 1;
+        num = Math.abs(num);
+        den = Math.abs(den);
+        
+        const divisor = gcd(num, den);
+        return {
+            num: sign * (num / divisor),
+            den: den / divisor
+        };
+    }
+
+    function addFractions(n1, d1, n2, d2) {
+        const num = n1 * d2 + n2 * d1;
+        const den = d1 * d2;
+        return simplifyFraction(num, den);
+    }
+
+    function subtractFractions(n1, d1, n2, d2) {
+        const num = n1 * d2 - n2 * d1;
+        const den = d1 * d2;
+        return simplifyFraction(num, den);
+    }
+
+    function multiplyFractions(n1, d1, n2, d2) {
+        const num = n1 * n2;
+        const den = d1 * d2;
+        return simplifyFraction(num, den);
+    }
+
+    function divideFractions(n1, d1, n2, d2) {
+        const num = n1 * d2;
+        const den = d1 * n2;
+        return simplifyFraction(num, den);
+    }
+
+    function generateFraction(level) {
+        const maxNum = Math.min(3 + level * 2, 15);
+        const maxDen = Math.min(3 + level * 2, 12);
+        
+        let num = Math.floor(Math.random() * maxNum) + 1;
+        let den = Math.floor(Math.random() * maxDen) + 1;
+        
+        return { num, den };
+    }
+
+    function generateQuestion() {
+        const operation = operations[Math.floor(Math.random() * operations.length)];
+        
+        const f1 = generateFraction(level);
+        const f2 = generateFraction(level);
+        
+        let answer;
+        switch (operation) {
+            case '+':
+                answer = addFractions(f1.num, f1.den, f2.num, f2.den);
+                break;
+            case '-':
+                answer = subtractFractions(f1.num, f1.den, f2.num, f2.den);
+                break;
+            case '×':
+                answer = multiplyFractions(f1.num, f1.den, f2.num, f2.den);
+                break;
+            case '÷':
+                answer = divideFractions(f1.num, f1.den, f2.num, f2.den);
+                break;
+        }
+
+        currentQuestion = {
+            f1, f2, operation, answer
+        };
+
+        displayQuestion();
+    }
+
+    function displayQuestion() {
+        const { f1, f2, operation } = currentQuestion;
+        
+        document.getElementById('operation-type').textContent = operationNames[operation];
+        
+        const questionHTML = `
+            <span class="fraction">
+                <span class="numerator">${f1.num}</span>
+                <span class="fraction-line"></span>
+                <span class="denominator">${f1.den}</span>
+            </span>
+            <span style="font-size: 1.2em; margin: 0 15px;">${operation}</span>
+            <span class="fraction">
+                <span class="numerator">${f2.num}</span>
+                <span class="fraction-line"></span>
+                <span class="denominator">${f2.den}</span>
+            </span>
+            <span style="font-size: 1.2em; margin: 0 15px;">=</span>
+            <span style="font-size: 1.2em;">?</span>
+        `;
+        
+        document.getElementById('question').innerHTML = questionHTML;
+        document.getElementById('num-input').value = '';
+        document.getElementById('den-input').value = '';
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('num-input').focus();
+    }
+
+    function checkAnswer() {
+        const numInput = parseInt(document.getElementById('num-input').value);
+        const denInput = parseInt(document.getElementById('den-input').value);
+        
+        if (isNaN(numInput) || isNaN(denInput) || denInput === 0) {
+            showFeedback(false, "Veuillez entrer une fraction valide !");
+            return;
+        }
+
+        const userAnswer = simplifyFraction(numInput, denInput);
+        const { answer } = currentQuestion;
+
+        const isCorrect = userAnswer.num === answer.num && userAnswer.den === answer.den;
+
+        total++;
+        if (isCorrect) {
+            correct++;
+            streak++;
+            score += 10 * streak;
+            showFeedback(true, `Bravo ! 🎉 +${10 * streak} points`);
+            
+            if (correct % 5 === 0 && level < 10) {
+                level++;
+                document.getElementById('level').textContent = level;
+                showFeedback(true, `Excellent ! Tu passes au niveau ${level} ! 🌟`);
+            }
+        } else {
+            streak = 0;
+            showFeedback(false, `Pas tout à fait...`, answer);
+        }
+
+        updateStats();
+        
+        setTimeout(() => {
+            generateQuestion();
+        }, 2500);
+    }
+
+    function skipQuestion() {
+        total++;
+        streak = 0;
+        showFeedback(false, "Question passée", currentQuestion.answer);
+        updateStats();
+        
+        setTimeout(() => {
+            generateQuestion();
+        }, 2000);
+    }
+
+    function showFeedback(isCorrect, message, solution = null) {
+        const feedback = document.getElementById('feedback');
+        feedback.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+        
+        let html = message;
+        if (solution) {
+            html += `<div class="solution">La bonne réponse était : <strong>${solution.num}/${solution.den}</strong></div>`;
+        }
+        
+        feedback.innerHTML = html;
+        feedback.style.display = 'block';
+
+        if (isCorrect) {
+            document.querySelector('.game-container').classList.add('celebrating');
+            setTimeout(() => {
+                document.querySelector('.game-container').classList.remove('celebrating');
+            }, 500);
+        }
+    }
+
+    function updateStats() {
+        document.getElementById('score').textContent = score;
+        document.getElementById('streak').textContent = streak;
+        document.getElementById('correct').textContent = correct;
+        document.getElementById('total').textContent = total;
+        
+        const progress = total > 0 ? (correct / total) * 100 : 0;
+        document.getElementById('progress').style.width = progress + '%';
+    }
+
+    // Event listeners pour Enter
+    document.getElementById('num-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            document.getElementById('den-input').focus();
+        }
+    });
+
+    document.getElementById('den-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            checkAnswer();
+        }
+    });
+
+    // Initialiser le jeu
+    generateQuestion();
+</script>
+```
+
+</body>
+</html>
